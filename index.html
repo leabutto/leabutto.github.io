@@ -193,6 +193,14 @@ section{padding:56px 0}
 .arch-link::after{content:"";position:absolute;right:2px;top:50%;transform:translateY(-50%);border:6px solid transparent;border-left:9px solid var(--accent);border-right:0}
 .arch-link span{position:absolute;left:0;right:0;bottom:calc(50% + 6px);font:400 .72rem/1.45 var(--mono);color:var(--muted)}
 .arch-note{margin:1rem 0 0;font-size:.9rem;color:var(--muted)}
+.press{padding:1.8rem;border-top:1px solid var(--line)}
+.press-list{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0;padding:0}
+.press-list a{display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .75rem;border:1px solid var(--line);border-radius:8px;font:500 .82rem var(--mono);color:var(--ink);text-decoration:none;transition:border-color .15s,color .15s}
+.press-list a:hover{border-color:var(--accent);color:var(--accent)}
+.recog{display:flex;gap:.7rem;align-items:flex-start;margin:0 0 1.2rem;padding:1rem 1.1rem;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;background:var(--bg)}
+.recog svg{flex:none;margin-top:.15rem;color:var(--accent)}
+.recog p{margin:0}
+.press-note{margin:1rem 0 0;font-size:.9rem;color:var(--muted)}
 @media (max-width:860px){
   .arch{padding:1.4rem}
   .arch-flow{grid-template-columns:1fr}
@@ -318,7 +326,7 @@ dialog .close{position:fixed;top:14px;right:18px;width:42px;height:42px;border-r
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Analista en Sistemas</li>
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Licenciado en Informática</li>
       </ul>
-      <p class="lead" data-i18n="lead">Desarrollo aplicaciones web completas con <strong>Java, Spring Boot, React y PostgreSQL</strong>: desde el diseño de la base de datos y la seguridad, hasta la interfaz y la puesta en producción. Hoy tengo una app de finanzas personales en producción, una tienda online y un sistema de gestión para consultorios odontológicos.</p>
+      <p class="lead" data-i18n="lead">Desarrollo aplicaciones web completas con <strong>Java, Spring Boot, React y PostgreSQL</strong>: desde el diseño de la base de datos y la seguridad, hasta la interfaz y la puesta en producción. Hoy tengo en producción HidroMonitor, una plataforma de monitoreo de ríos que salió en los medios del Litoral, y una app de finanzas personales; además, una tienda online y un sistema para consultorios odontológicos.</p>
       <div class="ctas">
         <a class="btn primary" href="#proyectos">Ver proyectos</a>
         <a class="btn ghost" href="cv-leandro-butto.pdf" data-href-en="cv-leandro-butto-en.pdf" download>
@@ -392,6 +400,7 @@ dialog .close{position:fixed;top:14px;right:18px;width:42px;height:42px;border-r
         </div>
         <ul class="features">
           <li><b>Sistemas web a medida:</b> a partir de la necesidad de cada cliente diseño el modelo de datos y desarrollo el backend, el frontend y el despliegue.</li>
+          <li><b>HidroMonitor:</b> plataforma de riesgo hídrico para el Litoral y Buenos Aires que integra datos del INA, SMN, ONS y NASA, con pronóstico de la crecida del Paraná. Desarrollada en equipo con una ingeniera civil y una doctora en Matemática; la cubrieron El Litoral, Diario Uno y LT9, entre otros.</li>
           <li><b>Hola Pacha:</b> tienda online con pagos por Mercado Pago, cotización de envíos y panel de administración para una emprendedora.</li>
           <li><b>Consultorio Odontológico:</b> sistema de gestión multi-consultorio, migrado de Servlets/JSP a Spring Boot y preparado para producción con Docker.</li>
           <li><b>ComoVivo, producto propio:</b> app de finanzas personales en producción en comovivo.app, con dominio propio, mails transaccionales y 76 tests automáticos.</li>
@@ -406,8 +415,79 @@ dialog .close{position:fixed;top:14px;right:18px;width:42px;height:42px;border-r
       <div class="sec-head">
         <p class="eyebrow">03 · Proyectos</p>
         <h2>Lo que construí</h2>
-        <p>Tres aplicaciones completas, con backend, base de datos, seguridad e interfaz. Tocá las capturas para verlas en grande.</p>
+        <p>Cuatro aplicaciones completas, con backend, base de datos, seguridad e interfaz. Tocá las capturas para verlas en grande.</p>
       </div>
+
+      <!-- HidroMonitor -->
+      <article class="card project" aria-labelledby="p-hm">
+        <div class="project-top">
+          <button class="shot-main" data-img="img/hidromonitor-mapa.jpeg" data-cap="HidroMonitor · Mapa de Santa Fe con alturas del INA, alertas y puntos vigilados" aria-label="Ampliar captura del mapa de HidroMonitor">
+            <img src="img/hidromonitor-mapa.jpeg" style="object-position:62% center" alt="Mapa de la provincia de Santa Fe con estaciones del río Paraná marcadas en rojo y naranja según su nivel de alerta">
+          </button>
+          <div class="project-body">
+            <span class="status ok">● En producción · salió en los medios</span>
+            <h3 id="p-hm">HidroMonitor</h3>
+            <p class="kind">Sistema de soporte de decisiones · Riesgo hídrico en el Litoral y Buenos Aires</p>
+            <p class="problem">Plataforma web gratuita que reúne en un solo mapa las alturas de los ríos, las alertas oficiales, la lluvia, las represas aguas arriba y las imágenes satelitales de siete provincias: Santa Fe, Entre Ríos, Corrientes, Misiones, Chaco, Formosa y Buenos Aires. Pronostica cuándo y a qué altura llega a Santa Fe la crecida del Paraná que se ve en Corrientes. La creamos en equipo con la Ing. Civil Guillermina Giménez y la Dra. en Matemática Florencia Acosta.</p>
+            <p class="label">Tecnologías</p>
+            <ul class="chips">
+              <li>Java</li><li>Spring Boot</li><li>API REST</li><li>JavaScript</li><li>Leaflet</li><li>Chart.js</li><li>PWA</li><li>Login por código al email</li><li>Cloudflare</li><li>Render</li>
+            </ul>
+            <div class="links">
+              <a class="btn primary" href="https://hidromonitor.com" target="_blank" rel="noopener">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>Abrir HidroMonitor</a>
+              <p class="private"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>El código es privado. Lo muestro con gusto en una entrevista.</p>
+            </div>
+          </div>
+        </div>
+        <div class="project-detail">
+          <div>
+            <p class="label">Qué hace</p>
+            <ul class="features">
+              <li><b>Datos oficiales en un solo mapa:</b> alturas del INA y de Prefectura Naval, alertas del SMN, represas de Brasil (ONS) y Yacyretá, cartografía del IGN y del IDESF, y satélites de NASA.</li>
+              <li><b>Alertas tempranas:</b> marca en rojo las estaciones que superan el nivel de alerta o evacuación, y en naranja las que se acercan o que el INA pronostica que lo van a superar.</li>
+              <li><b>Onda de crecida del Paraná:</b> sigue el pico desde Corrientes hacia aguas abajo y estima cuándo y a qué altura llega a Santa Fe. El modelo se ajustó con 134 crecidas de 2001 a 2026, con un error típico de 0,24 m.</li>
+              <li><b>Puntos vigilados:</b> localidades sin escala oficial que se comparan con la historia de la escala del INA más cercana.</li>
+              <li><b>Lluvia y caudales pronosticados</b> con Open-Meteo y GloFAS, y temperatura y alertas por calor del SMN.</li>
+              <li><b>Se instala en el celular (PWA)</b> y el ingreso es sin contraseña: llega un código al email.</li>
+            </ul>
+          </div>
+          <div class="thumbs">
+            <button data-img="img/hidromonitor-ingreso.jpeg" data-cap="HidroMonitor · Ingreso sin contraseña, con código al mail" aria-label="Ampliar pantalla de ingreso de HidroMonitor"><img src="img/hidromonitor-ingreso.jpeg" alt="Pantalla de ingreso de HidroMonitor"></button>
+            <button data-img="img/hidromonitor-onda.jpeg" data-cap="HidroMonitor · Onda de crecida del Paraná, de Corrientes a Rosario" aria-label="Ampliar análisis de la onda de crecida"><img src="img/hidromonitor-onda.jpeg" alt="Gráfico de la onda de crecida del Paraná con la tabla de estaciones"></button>
+            <button data-img="img/hidromonitor-movil.jpeg" data-cap="HidroMonitor · Vista en celular" aria-label="Ampliar vista de HidroMonitor en celular"><img src="img/hidromonitor-movil.jpeg" alt="HidroMonitor visto en un celular"></button>
+            <p class="cap">Ingreso · Onda de crecida · Celular</p>
+          </div>
+        </div>
+        <div class="arch">
+          <p class="label">Cómo está armado</p>
+          <div class="arch-flow">
+            <div class="arch-node"><span class="arch-tag">Fuentes</span><b>Datos oficiales</b><small>INA · SMN · Prefectura · ONS Brasil · IGN · IDESF · NASA · Open-Meteo</small></div>
+            <div class="arch-link"><span>APIs y archivos<br>cada 15 min</span></div>
+            <div class="arch-node"><span class="arch-tag">API</span><b>Spring Boot</b><small>normaliza las fuentes · caché · cálculo de alertas y de la onda de crecida</small></div>
+            <div class="arch-link"><span>HTTPS · JSON<br>Cloudflare</span></div>
+            <div class="arch-node"><span class="arch-tag">Cliente</span><b>Mapa web</b><small>Leaflet · Chart.js · PWA instalable</small></div>
+          </div>
+          <p class="arch-note">Cada dato muestra su fuente y la hora en que se consultó. El backend corre en Render detrás de Cloudflare, que cachea las respuestas para aguantar los picos de visitas cuando el río crece.</p>
+        </div>
+        <div class="press">
+          <p class="label">Reconocimiento y prensa</p>
+          <div class="recog">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10 12 3l10 7Z"/></svg>
+            <p><b>Cámara de Diputados de Santa Fe:</b> proyecto de declaración de beneplácito por HidroMonitor (expediente 60429, noviembre de 2026). Destaca que la herramienta combina fuentes oficiales, registros históricos y cálculo estadístico, y que contribuye a anticipar el riesgo hídrico.</p>
+          </div>
+          <ul class="press-list">
+            <li><a href="https://www.ellitoral.com/informacion-general/hidromonitor-ina-santafe-rioparana-crecidas-corrientes-elnino-puertosantafe-pronosticos-vueltadeldorado_0_OWDKvycGCg.html" target="_blank" rel="noopener">El Litoral ↗</a></li>
+            <li><a href="https://www.unosantafe.com.ar/santa-fe/hidromonitor-la-app-creada-santafesinos-seguir-cerca-la-evolucion-los-rios-y-las-alertas-el-fenomeno-el-nino-n10290484.html" target="_blank" rel="noopener">Diario Uno ↗</a></li>
+            <li><a href="https://www.lt9.com.ar/hidromonitor-app-santafesina-monitorear-rios-inundaciones/" target="_blank" rel="noopener">LT9 ↗</a></li>
+            <li><a href="https://www.elonce.com/sociedad/crearon-una-plataforma-para-seguir-la-altura-de-los-rios-y-anticipar-posibles-inundaciones.htm" target="_blank" rel="noopener">Elonce ↗</a></li>
+            <li><a href="https://www.pausa.com.ar/2026/11/hidromonitor-la-herramienta-santafesina-que-permite-seguir-las-crecidas-de-los-rios-y-anticipar-escenarios/" target="_blank" rel="noopener">Pausa ↗</a></li>
+            <li><a href="https://www.sur24.com.ar/noticias/hidromonitor-la-herramienta-digital-interactiva-para-el-seguimiento-hidrico-ante-el-fenomeno-de-el-nino" target="_blank" rel="noopener">Sur24 ↗</a></li>
+            <li><a href="https://rtsmedios.com.ar/hidromonitor-una-herramienta-digital-permite-seguir-las-crecidas-de-los-rios-y-anticipar-escenarios/" target="_blank" rel="noopener">RTS Medios ↗</a></li>
+          </ul>
+          <p class="press-note">Noviembre de 2026, en plena crecida del Paraná y con alerta por El Niño.</p>
+        </div>
+      </article>
 
       <!-- ComoVivo -->
       <article class="card project" aria-labelledby="p0">
@@ -663,7 +743,52 @@ const EN = {
   "Especialidad": "Specialty", "Títulos": "Degrees", "Ubicación": "Location", "Idiomas": "Languages",
   "Español nativo · Inglés intermedio (B1)": "Spanish (native) · English (intermediate, B1)",
   "03 · Proyectos": "03 · Projects", "Lo que construí": "What I've built",
-  "Tres aplicaciones completas, con backend, base de datos, seguridad e interfaz. Tocá las capturas para verlas en grande.": "Three complete applications, with backend, database, security and UI. Click the screenshots to enlarge them.",
+  "Cuatro aplicaciones completas, con backend, base de datos, seguridad e interfaz. Tocá las capturas para verlas en grande.": "Four complete applications, with backend, database, security and UI. Click the screenshots to enlarge them.",
+  // HidroMonitor
+  "● En producción · salió en los medios": "● In production · featured in the press",
+  "Sistema de soporte de decisiones · Riesgo hídrico en el Litoral y Buenos Aires": "Decision support system · Flood risk in Argentina's Litoral region and Buenos Aires",
+  "Plataforma web gratuita que reúne en un solo mapa las alturas de los ríos, las alertas oficiales, la lluvia, las represas aguas arriba y las imágenes satelitales de siete provincias: Santa Fe, Entre Ríos, Corrientes, Misiones, Chaco, Formosa y Buenos Aires. Pronostica cuándo y a qué altura llega a Santa Fe la crecida del Paraná que se ve en Corrientes. La creamos en equipo con la Ing. Civil Guillermina Giménez y la Dra. en Matemática Florencia Acosta.": "A free web platform that brings together river levels, official alerts, rainfall, upstream dams and satellite imagery for seven Argentine provinces on a single map: Santa Fe, Entre Ríos, Corrientes, Misiones, Chaco, Formosa and Buenos Aires. It forecasts when, and how high, a Paraná River flood seen in Corrientes will reach Santa Fe. We built it as a team with civil engineer Guillermina Giménez and mathematician Dr. Florencia Acosta.",
+  "Login por código al email": "Passwordless email login",
+  "Abrir HidroMonitor": "Open HidroMonitor",
+  "Datos oficiales en un solo mapa:": "Official data on one map:",
+  "alturas del INA y de Prefectura Naval, alertas del SMN, represas de Brasil (ONS) y Yacyretá, cartografía del IGN y del IDESF, y satélites de NASA.": "river levels from INA and the Coast Guard, weather alerts from SMN, dams in Brazil (ONS) and Yacyretá, maps from IGN and IDESF, and NASA satellite imagery.",
+  "Alertas tempranas:": "Early warnings:",
+  "marca en rojo las estaciones que superan el nivel de alerta o evacuación, y en naranja las que se acercan o que el INA pronostica que lo van a superar.": "stations above the alert or evacuation level show in red; those getting close, or forecast by INA to exceed it, show in orange.",
+  "Onda de crecida del Paraná:": "Paraná flood wave:",
+  "sigue el pico desde Corrientes hacia aguas abajo y estima cuándo y a qué altura llega a Santa Fe. El modelo se ajustó con 134 crecidas de 2001 a 2026, con un error típico de 0,24 m.": "tracks the crest from Corrientes downstream and estimates when, and how high, it will reach Santa Fe. The model was fitted on 134 floods from 2001 to 2026, with a typical error of 0.24 m.",
+  "Puntos vigilados:": "Watched locations:",
+  "localidades sin escala oficial que se comparan con la historia de la escala del INA más cercana.": "towns with no official gauge, compared against the history of the nearest INA gauge.",
+  "Lluvia y caudales pronosticados": "Forecast rainfall and river flow",
+  "con Open-Meteo y GloFAS, y temperatura y alertas por calor del SMN.": "from Open-Meteo and GloFAS, plus temperature and heat alerts from SMN.",
+  "y el ingreso es sin contraseña: llega un código al email.": "and sign-in is passwordless: a code arrives by email.",
+  "Ingreso · Onda de crecida · Celular": "Login · Flood wave · Mobile",
+  "HidroMonitor · Ingreso sin contraseña, con código al mail": "HidroMonitor · Passwordless login with an email code",
+  "Ampliar pantalla de ingreso de HidroMonitor": "Enlarge HidroMonitor login screen",
+  "Pantalla de ingreso de HidroMonitor": "HidroMonitor login screen",
+  "Fuentes": "Sources", "Datos oficiales": "Official data",
+  "INA · SMN · Prefectura · ONS Brasil · IGN · IDESF · NASA · Open-Meteo": "INA · SMN · Coast Guard · ONS Brazil · IGN · IDESF · NASA · Open-Meteo",
+  "APIs y archivos": "APIs and files", "cada 15 min": "every 15 min",
+  "normaliza las fuentes · caché · cálculo de alertas y de la onda de crecida": "normalizes sources · caching · alert and flood wave calculations",
+  "Mapa web": "Web map", "Leaflet · Chart.js · PWA instalable": "Leaflet · Chart.js · Installable PWA",
+  "Cada dato muestra su fuente y la hora en que se consultó. El backend corre en Render detrás de Cloudflare, que cachea las respuestas para aguantar los picos de visitas cuando el río crece.": "Every data point shows its source and when it was fetched. The backend runs on Render behind Cloudflare, which caches responses to handle traffic spikes when the river rises.",
+  "Reconocimiento y prensa": "Recognition and press",
+  "Cámara de Diputados de Santa Fe:": "Santa Fe Provincial Chamber of Deputies:",
+  "proyecto de declaración de beneplácito por HidroMonitor (expediente 60429, noviembre de 2026). Destaca que la herramienta combina fuentes oficiales, registros históricos y cálculo estadístico, y que contribuye a anticipar el riesgo hídrico.": "a draft declaration of commendation for HidroMonitor (file 60429, November 2026). It highlights that the tool combines official sources, historical records and statistical analysis, and helps anticipate flood risk.",
+  "Noviembre de 2026, en plena crecida del Paraná y con alerta por El Niño.": "November 2026, during a Paraná River flood and an El Niño warning.",
+  "HidroMonitor:": "HidroMonitor:",
+  "plataforma de riesgo hídrico para el Litoral y Buenos Aires que integra datos del INA, SMN, ONS y NASA, con pronóstico de la crecida del Paraná. Desarrollada en equipo con una ingeniera civil y una doctora en Matemática; la cubrieron El Litoral, Diario Uno y LT9, entre otros.": "a flood risk platform for Argentina's Litoral region and Buenos Aires that integrates data from INA, SMN, ONS and NASA, with a Paraná River flood forecast. Built as a team with a civil engineer and a mathematician (PhD); covered by El Litoral, Diario Uno and LT9, among others.",
+  "Ampliar captura del mapa de HidroMonitor": "Enlarge HidroMonitor map screenshot",
+  "Ampliar mapa con alertas": "Enlarge map with alerts",
+  "Ampliar análisis de la onda de crecida": "Enlarge flood wave analysis",
+  "Ampliar vista de HidroMonitor en celular": "Enlarge HidroMonitor mobile view",
+  "HidroMonitor · Mapa de Santa Fe con alturas del INA, alertas y puntos vigilados": "HidroMonitor · Santa Fe map with INA river levels, alerts and watched locations",
+  "HidroMonitor · Mapa con alertas y capas": "HidroMonitor · Map with alerts and layers",
+  "HidroMonitor · Onda de crecida del Paraná, de Corrientes a Rosario": "HidroMonitor · Paraná flood wave, from Corrientes to Rosario",
+  "HidroMonitor · Vista en celular": "HidroMonitor · Mobile view",
+  "Mapa de la provincia de Santa Fe con estaciones del río Paraná marcadas en rojo y naranja según su nivel de alerta": "Map of Santa Fe province with Paraná River stations marked red and orange by alert level",
+  "Mapa de HidroMonitor con el panel de capas": "HidroMonitor map with the layers panel",
+  "Gráfico de la onda de crecida del Paraná con la tabla de estaciones": "Paraná flood wave chart with the station table",
+  "HidroMonitor visto en un celular": "HidroMonitor on a phone",
   "● En producción": "● In production", "● En desarrollo": "● In development", "● Funcional · en evolución": "● Working · evolving",
   "Finanzas personales y de pareja · App web instalable": "Personal and couple finances · Installable web app",
   "App para ordenar la plata del mes en Argentina, solo o de a dos: sueldos, gastos fijos, tarjetas con cuotas y ahorros. Responde lo que todos se preguntan a mitad de mes: cuánto me queda por día y quién le debe a quién.": "An app to manage the month's money in Argentina, alone or as a couple: salaries, fixed expenses, credit cards with installments and savings. It answers what everyone wonders mid-month: how much do I have left per day, and who owes whom?",
@@ -772,7 +897,7 @@ const EN = {
 };
 // Párrafos con negritas: se traducen enteros.
 const EN_HTML = {
-  lead: "I build complete web applications with <strong>Java, Spring Boot, React and PostgreSQL</strong>: from database design and security to the UI and production deployment. Today I have a personal finance app in production, an online store and a management system for dental practices.",
+  lead: "I build complete web applications with <strong>Java, Spring Boot, React and PostgreSQL</strong>: from database design and security to the UI and production deployment. Today I have HidroMonitor in production, a river monitoring platform covered by the regional press, plus a personal finance app; I've also built an online store and a system for dental practices.",
   about1: "I'm a <strong>Systems Analyst</strong> and hold a <strong>Bachelor's Degree in Computer Science</strong>. I work across the full stack: backend with Java and Spring, frontend with React, and deployment to production. I have been freelancing for 3 years, building custom systems for real clients.",
   about2: "I like to start from a concrete problem: an entrepreneur who needs to sell online without depending on a developer, or a dental practice that still keeps patient records on paper. From there I design the data model, security, business rules and interface.",
   about3: "I'm looking for a <strong>remote</strong> position as a <strong>full stack or backend Java developer</strong>, on a team where I can contribute to REST APIs, frontend, security and databases, and keep learning.",
