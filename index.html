@@ -6,8 +6,8 @@
 <title>Leandro Butto · Desarrollador Full Stack Java</title>
 <meta name="description" content="Leandro Butto, Analista en Sistemas y Licenciado en Informática. Desarrollador full stack Java: Spring Boot, React y PostgreSQL, del backend al deploy. Santa Fe, Argentina.">
 <meta property="og:title" content="Leandro Butto · Desarrollador Full Stack Java">
-<meta property="og:description" content="Analista en Sistemas y Licenciado en Informática. Proyectos: ComoVivo (finanzas personales y de pareja), Hola Pacha (tienda online) y Consultorio Odontológico (sistema de gestión).">
-<meta property="og:image" content="img/comovivo-portada.jpeg">
+<meta property="og:description" content="Analista en Sistemas y Licenciado en Informática. Proyectos en producción: HidroMonitor (monitoreo de ríos y alertas de crecida, cubierto por la prensa del Litoral), ComoVivo (finanzas personales) y Hola Pacha (tienda online con Mercado Pago).">
+<meta property="og:image" content="img/hidromonitor-alertas.jpeg">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231F5FD1'/%3E%3Cstop offset='1' stop-color='%2314B8C4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23g)' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke-width='20' d='M150 20H68A48 48 0 0 0 20 68V172A48 48 0 0 0 68 220H172A48 48 0 0 0 220 172V100'/%3E%3Cpath stroke-width='26' d='M70 72V164H112M112 164V72H138A22 22 0 0 1 138 116H112M112 116H144A24 24 0 0 1 144 164H112'/%3E%3C/g%3E%3Ccircle cx='196' cy='44' r='13' fill='%2314B8C4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -168,6 +168,7 @@ section{padding:56px 0}
 .thumbs button:hover{transform:translateY(-2px);border-color:var(--accent)}
 .thumbs img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top}
 .thumbs.phone img{aspect-ratio:9/16}
+.thumbs img.map{object-position:68% 45%}
 .thumbs .cap{grid-column:1/-1;font-size:.85rem;color:var(--muted);margin:.2rem 0 0}
 
 /* Skills */
@@ -453,10 +454,16 @@ dialog .close{position:fixed;top:14px;right:18px;width:42px;height:42px;border-r
             </ul>
           </div>
           <div class="thumbs">
-            <button data-img="img/hidromonitor-mapa.jpeg" data-cap="HidroMonitor · Mapa de Santa Fe con alturas del INA, alertas y puntos vigilados" aria-label="Ampliar captura del mapa de HidroMonitor"><img src="img/hidromonitor-mapa.jpeg" alt="Mapa de la provincia de Santa Fe con estaciones del río Paraná marcadas en rojo y naranja según su nivel de alerta"></button>
-            <button data-img="img/hidromonitor-onda.jpeg" data-cap="HidroMonitor · Onda de crecida del Paraná, de Corrientes a Rosario" aria-label="Ampliar análisis de la onda de crecida"><img src="img/hidromonitor-onda.jpeg" alt="Gráfico de la onda de crecida del Paraná con la tabla de estaciones"></button>
-            <button data-img="img/hidromonitor-movil.jpeg" data-cap="HidroMonitor · Vista en celular" aria-label="Ampliar vista de HidroMonitor en celular"><img src="img/hidromonitor-movil.jpeg" alt="HidroMonitor visto en un celular"></button>
-            <p class="cap">Mapa · Onda de crecida · Celular</p>
+            <button data-img="img/hidromonitor-alertas.jpeg" data-cap="HidroMonitor · Alertas en vivo: estaciones que superan el nivel de alerta o evacuación" aria-label="Ampliar alertas en vivo de HidroMonitor"><img class="map" src="img/hidromonitor-alertas.jpeg" alt="Panel de alertas en rojo y naranja sobre el mapa del río Paraná" loading="lazy"></button>
+            <button data-img="img/hidromonitor-mapa.jpeg" data-cap="HidroMonitor · Mapa de Santa Fe con alturas del INA, alertas y puntos vigilados" aria-label="Ampliar captura del mapa de HidroMonitor"><img src="img/hidromonitor-mapa.jpeg" alt="Mapa de la provincia de Santa Fe con estaciones del río Paraná marcadas en rojo y naranja según su nivel de alerta" loading="lazy"></button>
+            <button data-img="img/hidromonitor-ficha.jpeg" data-cap="HidroMonitor · Ficha de una estación: altura, variación, niveles de alerta y fuente" aria-label="Ampliar ficha de estación"><img class="map" src="img/hidromonitor-ficha.jpeg" alt="Ficha de la estación Bella Vista con altura, variación en 24 horas y niveles de alerta y evacuación" loading="lazy"></button>
+            <button data-img="img/hidromonitor-onda.jpeg" data-cap="HidroMonitor · Onda de crecida del Paraná, de Corrientes a Rosario" aria-label="Ampliar análisis de la onda de crecida"><img src="img/hidromonitor-onda.jpeg" alt="Gráfico de la onda de crecida del Paraná con la tabla de estaciones" loading="lazy"></button>
+            <button data-img="img/hidromonitor-defensas.jpeg" data-cap="HidroMonitor · Gran Santa Fe: defensas, bombeo y áreas de riesgo hídrico" aria-label="Ampliar mapa del Gran Santa Fe"><img class="map" src="img/hidromonitor-defensas.jpeg" alt="Mapa de la ciudad de Santa Fe con las defensas, los bombeos y las áreas de riesgo hídrico" loading="lazy"></button>
+            <button data-img="img/hidromonitor-radar.jpeg" data-cap="HidroMonitor · Agua detectada por radar satelital (NASA OPERA, Sentinel-1)" aria-label="Ampliar capa de radar satelital"><img class="map" src="img/hidromonitor-radar.jpeg" alt="Mapa con el agua detectada por satélite en azul y verde a lo largo del Paraná" loading="lazy"></button>
+            <button data-img="img/hidromonitor-entre-rios.jpeg" data-cap="HidroMonitor · Entre Ríos: crecida del Paraná y del Uruguay y represas aguas arriba" aria-label="Ampliar vista de Entre Ríos"><img class="map" src="img/hidromonitor-entre-rios.jpeg" alt="Mapa de Entre Ríos con alertas, represas de Brasil y Salto Grande" loading="lazy"></button>
+            <button data-img="img/hidromonitor-lluvia.jpeg" data-cap="HidroMonitor · Vista provincial con alertas a lo largo del Paraná" aria-label="Ampliar vista provincial"><img class="map" src="img/hidromonitor-lluvia.jpeg" alt="Mapa de Santa Fe por departamentos con alertas sobre el río Paraná" loading="lazy"></button>
+            <button data-img="img/hidromonitor-movil.jpeg" data-cap="HidroMonitor · Vista en celular" aria-label="Ampliar vista de HidroMonitor en celular"><img src="img/hidromonitor-movil.jpeg" alt="HidroMonitor visto en un celular" loading="lazy"></button>
+            <p class="cap">Alertas · Mapa · Ficha · Onda de crecida · Defensas · Satélite · Entre Ríos · Provincia · Celular</p>
           </div>
         </div>
         <div class="arch">
@@ -551,7 +558,7 @@ dialog .close{position:fixed;top:14px;right:18px;width:42px;height:42px;border-r
             <img src="img/pacha-tienda.jpeg" alt="Catálogo de la tienda Hola Pacha con productos de decoración" >
           </button>
           <div class="project-body">
-            <span class="status dev">● En desarrollo</span>
+            <span class="status ok">● En producción · vendiendo online</span>
             <h3 id="p1">Hola Pacha</h3>
             <p class="kind">Tienda online · Cliente real</p>
             <p class="problem">E-commerce para un emprendimiento de decoración y accesorios hechos a mano. La dueña carga productos, arma ofertas y gestiona pedidos desde su celular, sin depender de un programador.</p>
@@ -560,6 +567,8 @@ dialog .close{position:fixed;top:14px;right:18px;width:42px;height:42px;border-r
               <li>Java 21</li><li>Spring Boot</li><li>Spring Security + JWT</li><li>Spring Data JPA</li><li>PostgreSQL</li><li>Flyway</li><li>API REST</li><li>React</li><li>Mercado Pago</li>
             </ul>
             <div class="links">
+              <a class="btn primary" href="https://holapacha.com" target="_blank" rel="noopener">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>Visitar Hola Pacha</a>
               <p class="private"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Proyecto de un cliente: el código es privado. Lo muestro con gusto en una entrevista.</p>
             </div>
           </div>
@@ -578,7 +587,7 @@ dialog .close{position:fixed;top:14px;right:18px;width:42px;height:42px;border-r
           </div>
           <div class="thumbs">
             <button data-img="img/pacha-inicio.jpeg" data-cap="Hola Pacha · Portada de la tienda" aria-label="Ampliar portada"><img src="img/pacha-inicio.jpeg" alt="Portada de Hola Pacha" ></button>
-            <button data-img="img/pacha-producto.jpeg" data-cap="Hola Pacha · Ficha de producto con stock y carrito" aria-label="Ampliar ficha de producto"><img src="img/pacha-producto.jpeg" alt="Ficha de producto" ></button>
+            <button data-img="img/pacha-producto.jpeg" data-cap="Hola Pacha · Ficha de producto con galería, modelos y precio con transferencia" aria-label="Ampliar ficha de producto"><img src="img/pacha-producto.jpeg" alt="Ficha de producto" ></button>
             <button data-img="img/pacha-movil.jpeg" data-cap="Hola Pacha · Diseño adaptado a celular" aria-label="Ampliar vista en celular"><img src="img/pacha-movil.jpeg" alt="Tienda vista en un celular" ></button>
             <p class="cap">Portada · Producto · Celular</p>
           </div>
@@ -761,7 +770,6 @@ const EN = {
   "Lluvia y caudales pronosticados": "Forecast rainfall and river flow",
   "con Open-Meteo y GloFAS, y temperatura y alertas por calor del SMN.": "from Open-Meteo and GloFAS, plus temperature and heat alerts from SMN.",
   "y el ingreso es sin contraseña: llega un código al email.": "and sign-in is passwordless: a code arrives by email.",
-  "Mapa · Onda de crecida · Celular": "Map · Flood wave · Mobile",
   "HidroMonitor · El estado del agua en el Litoral, en un solo mapa": "HidroMonitor · The state of the water in the Litoral region, on one map",
   "Pantalla de ingreso de HidroMonitor: el estado del agua en el Litoral, en un solo mapa": "HidroMonitor login screen: the state of the water in the Litoral region, on one map",
   "Ampliar pantalla de ingreso de HidroMonitor": "Enlarge HidroMonitor login screen",
@@ -882,7 +890,27 @@ const EN = {
   "ComoVivo · Ahorros y metas de a dos": "ComoVivo · Shared savings and goals",
   "Hola Pacha · Catálogo con filtros por categoría, buscador y orden": "Hola Pacha · Catalog with category filters, search and sorting",
   "Hola Pacha · Portada de la tienda": "Hola Pacha · Store home page",
-  "Hola Pacha · Ficha de producto con stock y carrito": "Hola Pacha · Product page with stock and cart",
+  "Hola Pacha · Ficha de producto con galería, modelos y precio con transferencia": "Hola Pacha · Product page with gallery, variants and bank-transfer price",
+  "● En producción · vendiendo online": "● In production · selling online", "Visitar Hola Pacha": "Visit Hola Pacha",
+  "HidroMonitor · Alertas en vivo: estaciones que superan el nivel de alerta o evacuación": "HidroMonitor · Live alerts: stations above alert or evacuation level",
+  "Ampliar alertas en vivo de HidroMonitor": "Enlarge HidroMonitor live alerts",
+  "Panel de alertas en rojo y naranja sobre el mapa del río Paraná": "Red and orange alert panel over the Paraná River map",
+  "HidroMonitor · Ficha de una estación: altura, variación, niveles de alerta y fuente": "HidroMonitor · Station card: level, change, alert thresholds and source",
+  "Ampliar ficha de estación": "Enlarge station card",
+  "Ficha de la estación Bella Vista con altura, variación en 24 horas y niveles de alerta y evacuación": "Bella Vista station card with level, 24-hour change and alert and evacuation thresholds",
+  "HidroMonitor · Gran Santa Fe: defensas, bombeo y áreas de riesgo hídrico": "HidroMonitor · Greater Santa Fe: flood defenses, pumping stations and flood-risk areas",
+  "Ampliar mapa del Gran Santa Fe": "Enlarge Greater Santa Fe map",
+  "Mapa de la ciudad de Santa Fe con las defensas, los bombeos y las áreas de riesgo hídrico": "Map of Santa Fe city with flood defenses, pumping stations and flood-risk areas",
+  "HidroMonitor · Agua detectada por radar satelital (NASA OPERA, Sentinel-1)": "HidroMonitor · Water detected by satellite radar (NASA OPERA, Sentinel-1)",
+  "Ampliar capa de radar satelital": "Enlarge satellite radar layer",
+  "Mapa con el agua detectada por satélite en azul y verde a lo largo del Paraná": "Map with satellite-detected water in blue and green along the Paraná",
+  "HidroMonitor · Entre Ríos: crecida del Paraná y del Uruguay y represas aguas arriba": "HidroMonitor · Entre Ríos: Paraná and Uruguay floods and upstream dams",
+  "Ampliar vista de Entre Ríos": "Enlarge Entre Ríos view",
+  "Mapa de Entre Ríos con alertas, represas de Brasil y Salto Grande": "Entre Ríos map with alerts, Brazilian dams and Salto Grande",
+  "HidroMonitor · Vista provincial con alertas a lo largo del Paraná": "HidroMonitor · Province view with alerts along the Paraná",
+  "Ampliar vista provincial": "Enlarge province view",
+  "Mapa de Santa Fe por departamentos con alertas sobre el río Paraná": "Santa Fe map by department with alerts on the Paraná River",
+  "Alertas · Mapa · Ficha · Onda de crecida · Defensas · Satélite · Entre Ríos · Provincia · Celular": "Alerts · Map · Station · Flood wave · Defenses · Satellite · Entre Ríos · Province · Mobile",
   "Hola Pacha · Diseño adaptado a celular": "Hola Pacha · Mobile-friendly design",
   "Consultorio · Odontograma digital según normas de obras sociales": "Dental practice · Digital dental chart following health insurance standards",
   "Consultorio · Pantalla de ingreso": "Dental practice · Login screen",
